@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edu-Kutubxona — Elektron va An'anaviy Kutubxona Tizimi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigatsiya -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">Edu<span>Kutubxona</span></a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#books">Kitoblar</a></li>
+                    <li><a href="#services">Xizmatlar</a></li>
+                    <li><a href="#borrow">Kitob band qilish</a></li>
+                    <li><a href="#borrowings-list">Buyurtmalar</a></li>
+                    <li><a href="#contact">Aloqa</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Asosiy ekran (Hero) -->
+    <section id="home" class="hero">
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <h1>Bilimlar Dunyosiga Xush Kelibsiz</h1>
+                <p>Darsliklar, ilmiy adabiyotlar, dasturlash qo‘llanmalari va badiiy kitoblarni onlayn qidirish hamda band qilish tizimi.</p>
+                <a href="#borrow" class="btn btn-primary">Kitob band qilish</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kitoblar katalogi -->
+    <section id="books" class="section">
+        <div class="container">
+            <h2 class="section-title">Kitoblar Katalogi</h2>
+            <p class="section-subtitle">Kerakli adabiyotni toifa bo‘yicha saralang (MySQL bazasidan yuklanadi)</p>
+
+            <!-- Filtrlash tugmalari -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Barchasi</button>
+                <button class="filter-btn" data-filter="it">Dasturlash (IT)</button>
+                <button class="filter-btn" data-filter="darslik">Darsliklar</button>
+                <button class="filter-btn" data-filter="ilmiy">Ilmiy</button>
+                <button class="filter-btn" data-filter="badiiy">Badiiy</button>
+            </div>
+
+            <div class="books-grid" id="booksGrid">
+                <!-- Kitoblar PHP/MySQL orqali yuklanadi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Kutubxona xizmatlari -->
+    <section id="services" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Kutubxona Xizmatlari</h2>
+            <p class="section-subtitle">Talabalar va tadqiqotchilar uchun yaratilgan qulayliklar</p>
+            <div class="services-grid">
+                <div class="service-box">
+                    <div class="service-icon">📚</div>
+                    <h3>Boy Kitob Fondi</h3>
+                    <p>Minglab bosma va elektron darsliklar, ilmiy maqolalar va qo‘llanmalar.</p>
+                </div>
+                <div class="service-box">
+                    <div class="service-icon">💻</div>
+                    <h3>Elektron O‘quv Zali</h3>
+                    <p>Yuqori tezlikdagi internet va zamonaviy kompyuterlar bilan jihozlangan zal.</p>
+                </div>
+                <div class="service-box">
+                    <div class="service-icon">🔖</div>
+                    <h3>Onlayn Band Qilish</h3>
+                    <p>Navbatsiz, uy yoki auditoriyadan turib kerakli kitobni band qiling.</p>
+                </div>
+                <div class="service-box">
+                    <div class="service-icon">🕒</div>
+                    <h3>Qulay Ish Vaqti</h3>
+                    <p>Dushanbadan shanbagacha soat 08:30 dan 20:00 gacha xizmatingizdamiz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kitob band qilish formasi -->
+    <section id="borrow" class="section">
+        <div class="container">
+            <h2 class="section-title">Kitobni Onlayn Band Qilish</h2>
+            <p class="section-subtitle">Ma’lumotlaringiz to‘g‘ridan-to‘g‘ri MySQL ma’lumotlar bazasiga saqlanadi</p>
+
+            <div class="borrow-wrapper">
+                <form id="borrowForm" class="borrow-form">
+                    <div class="form-group">
+                        <label for="readerName">O‘quvchi F.I.Sh *</label>
+                        <input type="text" id="readerName" placeholder="Masalan: Mirzakarimov Muslimbek" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Telefon raqam *</label>
+                            <input type="tel" id="phone" placeholder="+998 90 123 45 67" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="groupName">Guruh / Fakultet *</label>
+                            <input type="text" id="groupName" placeholder="Masalan: KI 25-05" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="borrowDate">Olish sanasi *</label>
+                            <input type="date" id="borrowDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="returnDate">Qaytarish sanasi *</label>
+                            <input type="date" id="returnDate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookSelect">Kitobni tanlang</label>
+                        <select id="bookSelect">
+                            <option value="1">Yuklanmoqda...</option>
+                        </select>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Foydalanish muddati:</span>
+                        <strong id="daysCount">14 kun</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Band qilishni tasdiqlash</button>
+                </form>
+
+                <!-- Band qilish tasdiqlanganda chiqadigan xabar -->
+                <div id="borrowResult" class="borrow-result hidden"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bazadagi buyurtmalar ro'yxati -->
+    <section id="borrowings-list" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">So‘nggi Band Qilingan Kitoblar</h2>
+            <p class="section-subtitle">MySQL bazasidan real vaqtda olingan buyurtmalar jadvali</p>
+            <div class="table-wrapper">
+                <table class="borrowings-table">
+                    <thead>
+                        <tr>
+                            <th>Kod</th>
+                            <th>O‘quvchi F.I.Sh</th>
+                            <th>Guruh</th>
+                            <th>Kitob nomi</th>
+                            <th>Muddat</th>
+                            <th>Kunlar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="borrowingsTableBody">
+                        <tr><td colspan="6" style="text-align:center;">Yuklanmoqda...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Aloqa va Footer -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3>Edu-Kutubxona</h3>
+                <p>Manzil: Toshkent shahri, Universitet ko‘chasi, 12-bino</p>
+            </div>
+            <div>
+                <h4>Aloqa uchun</h4>
+                <p>Telefon: +998 (71) 205-10-10</p>
+                <p>Email: info@edukutubxona.uz</p>
+            </div>
+            <div>
+                <h4>Ish vaqti</h4>
+                <p>Dushanba – Shanba: 08:30 – 20:00</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Edu-Kutubxona. Barcha huquqlar himoyalangan. (Mustaqil ta'lim ishi)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
